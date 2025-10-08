@@ -112,7 +112,7 @@ export default function DashboardPage() {
       try {
         setLoading(true);
         const data = await getDashboardStats(token);
-        console.log(data)
+        // console.log(data)
         setDashboardData(data);
       } catch (err) {
         setError(
