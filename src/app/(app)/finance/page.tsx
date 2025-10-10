@@ -165,11 +165,6 @@ export default function FinancePage() {
                   `${withdrawalStats.pendingWithdrawals} pending requests`
                 )}
               </p>
-              <Link href="/finance/withdrawals">
-                <Button size="sm" variant="secondary">
-                  View Withdrawals
-                </Button>
-              </Link>
             </div>
           </CardContent>
         </Card>

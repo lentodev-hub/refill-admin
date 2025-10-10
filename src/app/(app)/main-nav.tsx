@@ -18,6 +18,7 @@ const navItems = [
   { href: "/users", icon: Users, label: "Users" },
   { href: "/vendors", icon: Store, label: "Vendors" },
   { href: "/finance", icon: Banknote, label: "Finance" },
+  { href: "/withdrawals", icon: Banknote, label: "Withdrawals" },
   { href: "/support", icon: LifeBuoy, label: "Support" },
   { href: "/loyalty", icon: Gift, label: "Loyalty & Rewards" },
   { href: "/notifications", icon: Bell, label: "Notifications" },
