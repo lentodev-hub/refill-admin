@@ -39,33 +39,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const storedToken = localStorage.getItem("adminToken");
-        const userData = localStorage.getItem("adminUser");
-
-        if (storedToken && userData) {
+        // Since we're not using localStorage, we'll check if there's any existing state
+        // and verify it with the backend on initial load
+        if (token && user) {
           try {
-            // Try to verify the token with the backend
-            await verifyAuth(storedToken);
-            const parsedUser = JSON.parse(userData);
-            setToken(storedToken);
-            setUser(parsedUser);
+            // Verify the existing token with the backend
+            await verifyAuth(token);
+            // Token is still valid, keep the current state
           } catch (error) {
             console.error("Token verification failed:", error);
             // Clear invalid auth data
-            localStorage.removeItem("adminToken");
-            localStorage.removeItem("adminUser");
             setToken(null);
             setUser(null);
           }
         } else {
-          // No stored auth data
+          // No existing auth data in state
           setToken(null);
           setUser(null);
         }
       } catch (error) {
         console.error("Auth check failed:", error);
-        localStorage.removeItem("adminToken");
-        localStorage.removeItem("adminUser");
         setToken(null);
         setUser(null);
       } finally {
@@ -74,7 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
 
     checkAuth();
-  }, []);
+  }, []); // Empty dependency array since we only want this to run once on mount
 
   const login = async (email: string, password: string) => {
     try {
@@ -83,9 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const result: LoginResponse = await adminLogin(email, password);
 
       if (result.success) {
-        // Store auth data
-        localStorage.setItem("adminToken", result.token);
-        localStorage.setItem("adminUser", JSON.stringify(result.user));
+        // Store auth data in state only
         setToken(result.token);
         setUser(result.user);
 
@@ -108,8 +99,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("adminUser");
     setUser(null);
     setToken(null);
     router.push("/login");
